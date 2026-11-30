@@ -5,6 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.services import fund_review
 from app.store import store
 from app.seed import SEED_ROWS
 
@@ -22,4 +23,6 @@ def seed_store():
         name: [dict(row) for row in rows]
         for name, rows in SEED_ROWS.items()
     }
+    # 经费复核转交的内部表不属于 seed，需要随每个用例一并清空。
+    fund_review.reset()
     return store
